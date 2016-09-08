@@ -1,0 +1,54 @@
+# CentOS6.6安装ShadowSocks服务
+
+## 1、查看系统
+```bash
+cat /etc/issue
+```
+
+## 2、 安装ShadowSocks
+```bash
+yum install python-setuptools && easy_install pip
+pip install shadowsocks
+```
+
+## 3、创建配置文件/etc/shadowsocks.json
+```bash
+touch /etc/shadowsocks.json
+vi /etc/shadowsocks.json
+```
+单用户配置：
+```josn
+{
+    "server":"your-server-ip",
+    "local_address": "127.0.0.1",
+    "local_port":1080,
+    "server_port":443,
+    "password":"password",
+    "timeout":600,
+    "method":"rc4-md5"
+}
+```
+多用户配置：
+```josn
+{
+    "server":"your-server-ip",
+    "server_port":443,
+    "local_address": "127.0.0.1",
+    "local_port":1080,
+    "port_password": {
+         8388: "password",
+         8389: "password"
+       },
+    "timeout":600,
+    "method":"rc4-md5"
+}
+```
+
+`加密方式官方默认使用aes-256-cfb，推荐使用rc4-md5，因为 RC4比AES速度快好几倍。`
+各字段说明：
+    server:服务器IP
+    server_port:服务器端口
+    local_port:本地端端口
+    password:用来加密的密码
+    timeout:超时时间（秒）
+    method:加密方法，可选择 “bf-cfb”, “aes-256-cfb”, “des-cfb”, “rc4″等
