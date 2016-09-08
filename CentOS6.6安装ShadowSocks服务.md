@@ -17,7 +17,7 @@ touch /etc/shadowsocks.json
 vi /etc/shadowsocks.json
 ```
 单用户配置：
-```josn
+```javascript
 {
     "server":"your-server-ip",
     "local_address": "127.0.0.1",
@@ -29,7 +29,7 @@ vi /etc/shadowsocks.json
 }
 ```
 多用户配置：
-```josn
+```bash
 {
     "server":"your-server-ip",
     "server_port":443,
@@ -45,10 +45,30 @@ vi /etc/shadowsocks.json
 ```
 
 > 加密方式官方默认使用aes-256-cfb，推荐使用rc4-md5，因为 RC4比AES速度快好几倍。
-> 各字段说明：
-    server:服务器IP
-    server_port:服务器端口
-    local_port:本地端端口
-    password:用来加密的密码
-    timeout:超时时间（秒）
-    method:加密方法，可选择 “bf-cfb”, “aes-256-cfb”, “des-cfb”, “rc4″等
+	
+	各字段说明：
+		server:服务器IP
+		server_port:服务器端口
+		local_port:本地端端口
+		password:用来加密的密码
+		timeout:超时时间（秒）
+		method:加密方法，可选择 “bf-cfb”, “aes-256-cfb”, “des-cfb”, “rc4″等
+
+
+## 4、使用配置文件在后台运行shadowsocks服务
+```bash
+ssserver -c /etc/shadowsocks.json -d start
+```
+> 备注：若无配置文件，在后台可以使用一下命令运行：
+> ```
+> ssserver -p 443 -k MyPass -m rc4-md5 -d start
+> ```
+
+## 5、停止服务
+```bash
+ssserver -c /etc/shadowsocks.json -d stop
+```
+
+> 参考
+> [https://github.com/shadowsocks/shadowsocks/wiki/Shadowsocks-使用说明](https://github.com/shadowsocks/shadowsocks/wiki/Shadowsocks-使用说明)
+> [http://wuchong.me/blog/2015/02/02/shadowsocks-install-and-optimize/](http://wuchong.me/blog/2015/02/02/shadowsocks-install-and-optimize/)
