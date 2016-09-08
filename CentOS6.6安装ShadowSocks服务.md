@@ -19,28 +19,28 @@ vi /etc/shadowsocks.json
 单用户配置：
 ```javascript
 {
-    "server":"your-server-ip",
+    "server": "your-server-ip",
     "local_address": "127.0.0.1",
-    "local_port":1080,
-    "server_port":443,
-    "password":"password",
-    "timeout":600,
-    "method":"rc4-md5"
+    "local_port": 1080,
+    "server_port": 443,
+    "password": "password",
+    "timeout": 600,
+    "method": "rc4-md5"
 }
 ```
 多用户配置：
 ```bash
 {
-    "server":"your-server-ip",
-    "server_port":443,
+    "server": "your-server-ip",
+    "server_port": 443,
     "local_address": "127.0.0.1",
-    "local_port":1080,
+    "local_port": 1080,
     "port_password": {
-         8388: "password",
-         8389: "password"
+         "8388": "password",
+         "8389": "password"
        },
-    "timeout":600,
-    "method":"rc4-md5"
+    "timeout": 600,
+    "method": "rc4-md5"
 }
 ```
 
