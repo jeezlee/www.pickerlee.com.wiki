@@ -44,8 +44,8 @@ vi /etc/shadowsocks.json
 }
 ```
 
-`加密方式官方默认使用aes-256-cfb，推荐使用rc4-md5，因为 RC4比AES速度快好几倍。`
-各字段说明：
+> 加密方式官方默认使用aes-256-cfb，推荐使用rc4-md5，因为 RC4比AES速度快好几倍。
+> 各字段说明：
     server:服务器IP
     server_port:服务器端口
     local_port:本地端端口
