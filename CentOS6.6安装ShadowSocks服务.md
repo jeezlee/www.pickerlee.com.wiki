@@ -10,6 +10,8 @@ cat /etc/issue
 yum install python-setuptools && easy_install pip
 pip install shadowsocks
 ```
+> 或者按官方教程安装 [shadowsocks-servers](https://shadowsocks.org/en/download/servers.html)
+
 
 ## 3、创建配置文件/etc/shadowsocks.json
 ```bash
