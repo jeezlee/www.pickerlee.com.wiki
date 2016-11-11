@@ -1,0 +1,1 @@
+转：[CentOS 配置iptables 配合 shadowsocks](http://www.jianshu.com/p/28b8536a6c8a)
