@@ -71,6 +71,12 @@ ssserver -c /etc/shadowsocks.json -d start
 ssserver -c /etc/shadowsocks.json -d stop
 ```
 
-## 6、参考  
+## 6、开放端口
+有时候服务器可能不会自动开启对外端口，所以可以使用iptables开启：
+```bash
+iptables -I INPUT -p tcp --dport 8388 -j ACCEPT
+```
+
+## 7、参考  
 [https://github.com/shadowsocks/shadowsocks/wiki/Shadowsocks-使用说明](https://github.com/shadowsocks/shadowsocks/wiki/Shadowsocks-使用说明)
 [http://wuchong.me/blog/2015/02/02/shadowsocks-install-and-optimize/](http://wuchong.me/blog/2015/02/02/shadowsocks-install-and-optimize/)
