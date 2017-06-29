@@ -16,6 +16,9 @@ iptables -A OUTPUT -p tcp --sport 8000
 3. 查看统计数据
 ```bash
 iptables -L -v -n -x
+
+# 查看指定规则(INPUT|OUTPUT|FORWARD)的数据
+iptables -L INPUT -v -n -x
 ```
 4. 重置统计数据
 ```bash
