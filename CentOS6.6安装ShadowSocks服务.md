@@ -80,3 +80,4 @@ iptables -I INPUT -p tcp --dport 8388 -j ACCEPT
 ## 7、参考  
 [https://github.com/shadowsocks/shadowsocks/wiki/Shadowsocks-使用说明](https://github.com/shadowsocks/shadowsocks/wiki/Shadowsocks-使用说明)
 [http://wuchong.me/blog/2015/02/02/shadowsocks-install-and-optimize/](http://wuchong.me/blog/2015/02/02/shadowsocks-install-and-optimize/)
+http://blog.csdn.net/ytmayer/article/details/53982782
